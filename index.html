@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaFinance++ - Accueil</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="root.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <!-- LOGO -->
+  <header class="logo" translate="no">
+    
+    <h1>    <i class="fa-solid fa-money-bills"></i>Suivie<span>Cash</span></h1>
+    <i class="fa-solid fa-bars" id="menu"></i>
+  </header>
+<!-- MENU BURGER DROIT -->
+<nav id="menuBurger">
+  <div class="menu-content">
+    <!-- Profil User -->
+    <div class="profil-user">
+      <!-- Tu mettras le profil ici -->
+    </div>
+
+    <!-- Liens de navigation -->
+    <ul class="menu-links">
+      <li><a href="#">Mes Projets</a></li>
+      <li><a href="#">Mon Épargne</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+    <!-- Bouton Fermer -->
+    <button id="fermerMenu">&times;</button>
+ 
+  </div>
+</nav>
+<script>
+  const btnMenu = document.querySelector('.logo #menu');
+  const menuBurger = document.getElementById('menuBurger');
+  const fermerMenu = document.getElementById('fermerMenu');
+
+  btnMenu.addEventListener('click', () => {
+    menuBurger.classList.add('active');
+  });
+
+  fermerMenu.addEventListener('click', () => {
+    menuBurger.classList.remove('active');
+  });
+</script>
+
+ <div id="solde" >
+  <div class="haut">
+ <i class=" fa-solid fa-wallet" id="bedou"></i>
+  <p>Hassan <br> DOUMBIA</p>
+  </div>
+ 
+  <div class="compte">
+    <h4>Compte principal:</h4>
+<p><span id="valeur">0</span> F</p>
+  </div>
+
+    
+   
+  </div>
+  
+
+  <!-- SOLDE -->
+ 
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <section class="container">
+      
+      <!-- BOUTONS DE CONTRÔLE -->
+    
+  <div class="control">
+        
+ <button id="depot"><i class="fa-solid fa-hand-holding-dollar"></i>Dépot</button>
+        <button id="retrait"><i class="fa-solid fa-arrow-up"></i> Rétrait</button>
+        
+       
+  <button id="projets"><i class="fa-solid fa-folder-open"></i>Projets</button>
+        <button id="epargne"><i class="fa-solid fa-piggy-bank"></i>Épargne</button>
+       
+      
+      </div>
+      <!-- HISTORIQUE DES TRANSACTIONS -->
+      <div class="box-historique">
+        <h2 class="text-historique">Historique des transactions</h2>
+        <div id="historique">
+          <!-- Tes transactions ici -->
+<p id="text-defaut">Il n'y a aucun historique pour le moment</p>
+
+
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- POPUP DEPOT -->
+<div class="popup" id="popupDepot">
+  <div class="popup-content">
+    <h2>Faire un dépôt</h2>
+<P id="eror"></P>
+    <label for="montantDepot">Entrez le montant à déposer</label>
+    <input type="number" id="montantDepot" placeholder="Montant en FCFA">
+
+    <div class="popup-actions">
+      <button id="validerDepot">Valider</button>
+      <button id="fermerPopup">Fermer</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="popup" id="popupRetrait">
+  <div class="popup-content">
+    <h2>Faire un retrait</h2>
+
+    <P id="erreur"></P>
+
+    <label for="montantRetrait">Entrez le montant à retirer</label>
+    <input type="number" id="montantRetrait" placeholder="Montant en FCFA">
+
+    <label for="raisonRetrait">Sélectionnez la raison du retrait</label>
+    <select id="raisonRetrait">
+   
+      <option value="Divertissement">Divertissement</option>
+      <option value="Alimentation">Alimentation</option>
+      <option value="Jeux">Jeux</option>
+      <option value="Vêtements">Vêtements</option>
+      <option value="Chaussures">Chaussures</option>
+      <option value="Appareils électroménagers">Appareils électroménagers</option>
+      <option value="Appareils électroniques">Appareils électroniques</option>
+      <option value="Loyer">Loyer</option>
+      <option value="Scolarité">Scolarité</option>
+      <option value="Santé">Santé</option>
+      <option value="Imprévu">Imprévu</option>
+      <option value="Transport">Transport</option>
+      <option value="Divers">Divers</option>
+      <!-- Tu peux en ajouter d’autres ici -->
+    </select>
+
+    <div class="popup-actions">
+      <button id="validerRetrait">Valider</button>
+      <button id="fermerPopupR">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

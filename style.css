@@ -1,0 +1,289 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  list-style: none;
+}
+
+html, body {
+  width: 100%;
+  overflow-y: auto; /* seul le body scroll */
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: whitesmoke;
+  justify-content: center;
+  align-items: center;
+    padding-top: 100px; /* ajuste selon la hauteur réelle du header */
+}
+
+header {
+  position: fixed;         /* fixé en haut de la page */
+  top: 0;                   /* positionné tout en haut */
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2% 3%;
+  background-color: whitesmoke;
+  transition: all 0.3s ease;
+  z-index: 1000;            /* au-dessus des autres éléments */
+}
+
+
+.logo h1 {
+  font-size: 200%;
+  color: var(--vert);
+  display: flex;
+  align-items: center;
+}
+
+.logo h1 span {
+  color: var(--blue);
+}
+
+.logo i {
+  font-size: 200%;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.logo h1 i {
+  font-size: 130%;
+  padding: 1%;
+}
+#operation{
+  width: 100%;
+  height: auto;
+  padding: 1%;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  
+}
+
+#solde {
+  width: 50%;
+  min-height: 200px;
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--blue), #4e8cf7);
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  color: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#solde:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* Partie haute : nom + icône */
+.haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#bedou {
+  font-size: 3rem;
+  color: white;
+}
+
+.haut p {
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Partie solde */
+.compte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: .5rem;
+  background: rgba(255,255,255,0.1);
+  padding: 1rem;
+  border-radius: 15px;
+}
+
+.compte h4 {
+  font-size: 1.2rem;
+  color: var(--vert);
+  letter-spacing: .5px;
+}
+
+.compte p {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.compte p span {
+  font-size: 2.2rem;
+}
+
+/* Responsive */
+@media (min-width: 500px) and (max-width: 950px) {
+  #solde {
+    width: 70%;
+  }
+}
+
+@media (max-width: 500px) {
+  #solde {
+    width: 95%;
+  }
+}
+
+/* MAIN CONTENT */
+main {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+}
+
+.control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;                
+  gap: 15px;
+  width: 100%;
+  padding: 3% 2%;
+  border-bottom: 2px solid var(--blue);
+  background-color: white;
+}
+
+.control button {
+  flex: 1 1 40%;                  
+  max-width: 200px;               
+  padding: 12px 20px;
+  font-size: clamp(14px, 2.5vw, 18px); 
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 30px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.control button i {
+  font-size: 200%;
+}
+
+/* Couleurs */
+#depot, #projets {
+  border: 2px solid var(--vert);
+  color: var(--vert);
+}
+#retrait, #epargne {
+  border: 2px solid var(--blue);
+  color: var(--blue);
+}
+
+/* Effet hover */
+.control button:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* ✅ Responsive : petits écrans (mobile et tablette) */
+@media (max-width: 950px) {
+  .control button {
+    flex: 1 1 45%; /* ≈ deux boutons par ligne */
+    max-width: none;
+  }
+}
+
+/* HISTORIQUE */
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: white;
+}
+
+.box-historique {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 1% 0;
+  justify-content: center;
+  align-items: center;
+  background-color: whitesmoke;
+}
+
+.text-historique {
+  color: var(--vert);
+  font-size: 150%;
+  margin-bottom: 10px;
+}
+
+#historique {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+  padding: 1%;
+  border-radius: 8px;
+}
+
+.li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 100%;
+  padding: 3% 2%;
+  background-color: white;
+  border-radius: 20px;
+  margin: 1% 0;
+}
+
+#text-defaut {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--blue);
+  font-size: 120%;
+  font-weight: bold;
+}
+
+.montant-depot, .depot {
+  color: var(--vert);
+  font-weight: bold;
+}
+
+.montant-retrait, .retrait {
+  color: var(--blue);
+  font-weight: bold;
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 3%;
+}
+
+footer p {
+  font-size: 100%;
+  color: var(--blue);
+  font-weight: bold;
+  font-style: italic;
+}
